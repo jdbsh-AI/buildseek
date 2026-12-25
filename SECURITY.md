@@ -4,7 +4,7 @@ BuildSeek 高度重视工程资料的数据安全、本机文件隔离边界以�
 
 ## 支持的安全维护范围
 
-当前安全更新覆盖 [GitHub Releases](https://github.com/jdbsh-AI/buildseek/releases) 发布的最新对外版本（拟发布首个公开候选版 `bs-0.1.0-rc.1` / `0.1.0-rc.1`，以 Releases 公告为准）。旧的历史版本不再单独回溯安全补丁，建议先升级至最新版本并核对 `SHA256SUMS.txt` 摘要。
+当前安全更新覆盖 [GitHub Releases](https://github.com/jdbsh-AI/buildseek/releases) 发布的最新对外版本（当前最新公开候选版为 [`bs-0.1.0-rc.1`](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.1) / `0.1.0-rc.1`，发布日期 `2026-12-25`）。旧的历史版本不再单独回溯安全补丁，建议先升级至最新版本并核对 `SHA256SUMS.txt` 摘要。
 
 ## 如何私密上报安全漏洞
 

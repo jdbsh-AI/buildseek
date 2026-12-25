@@ -4,9 +4,9 @@
 
 ---
 
-## [bs-0.1.0-rc.1] (`0.1.0-rc.1`) - 拟发布（以 Releases 公告为准）
+## [bs-0.1.0-rc.1] (`0.1.0-rc.1`) - 2026-12-25
 
-> 本版本为 BuildSeek 面向外部用户开放的首个公开发布候选版本，基于 DSH `0.3.0-rc.4` 原生扩展体系与多轮真实多专业工程量清单端到端实测沉淀而成。
+> 本版本为 BuildSeek 面向外部用户正式发布的首个公开候选版本，已同步上线 [npm (`buildseek@0.1.0-rc.1`)](https://www.npmjs.com/package/buildseek)、[GitHub Releases (`bs-0.1.0-rc.1`)](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.1) 及腾讯云 COS 官方只读资料库（模板包 `gd-building-2024@0.3.8`、规范 RAG 包 `2026.11-r3`）。
 
 ### 核心能力
 
@@ -31,12 +31,12 @@
   - **室内外空间隔离与给排水子系统排序**：增强室内与室外施工场景的空间隔离判断，并优化给排水等专业子系统的候选表式召回与排序准确度。
   - **Windows 提权环境 NTFS 独占写盘与句柄安全清理**：加固 Windows 管理员权限主机上成果工作簿的独占设主落盘、句柄绑定异常清理、瞬态占用退避校验与回滚保护，提升跨平台交付稳定性。
 - **模板包与规范 RAG 资料包管理**
-  - 兼容 DSH `0.3.0-rc.4`（及后续 `0.3.x`）原生界面与设置体系；模板包与规范 RAG 资料包统一由腾讯云 COS 官方在线目录匿名分发，并支持本地 ZIP 离线导入，全程执行 SHA-256 与结构完整性校验；内置全国房建规范摘录基础包。
+  - 兼容 DSH `0.3.0-rc.4`（及后续 `0.3.x`）原生界面与设置体系；模板包（`gd-building-2024@0.3.8`）与规范 RAG 资料包（`2026.11-r3`）统一由腾讯云 COS 官方只读目录匿名分发，并支持本地 ZIP 离线导入，全程执行 SHA-256 与结构完整性校验；内置全国房建规范摘录基础包。
   - 内置脱敏诊断包导出功能（近 72 小时脱敏错误码与环境摘要），方便无隐私泄露风险地排查故障。
 
 ### 平台适配与已知边界
 
 - **宿主版本**：适配 DeepSeek Harness `0.3.0-rc.4`（`>=0.3.0-rc.1 <0.4.0`），Node.js `^24.22.3 || >=26.13.1`。
-- **macOS (`darwin-arm64`)**：已完成本地构建、原生加载与查询冒烟（`PASS_PACKAGED_NATIVE_LOAD_AND_QUERY`）及 LibreOffice PDF 打印回读门禁核验；发布资产与校验摘要以对应 Release 页面公告为准。
-- **Windows (`win32-x64`) 与通用包 (`universal`)**：已完成 Windows Server 2022 x64 CI 打包、原生加载与查询冒烟（`PASS_PACKAGED_NATIVE_LOAD_AND_QUERY`）及双端通用包验包；实际发布状态、资产与 npm 通道可用性以本版本 [GitHub Releases](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.1) 公告为准；**Windows Desktop 真人实机全流程验收仍单列待完成**。
+- **macOS (`darwin-arm64`)**：已完成本地构建、原生加载与查询冒烟（`PASS_PACKAGED_NATIVE_LOAD_AND_QUERY`）及 57 项 LibreOffice PDF 打印回读门禁核验；安装包与 `SHA256SUMS.txt` 已发布至 [GitHub Releases (`bs-0.1.0-rc.1`)](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.1)。
+- **Windows (`win32-x64`) 与通用包 (`universal`)**：已完成 Windows Server 2022 x64 CI 打包、原生加载与查询冒烟（`PASS_PACKAGED_NATIVE_LOAD_AND_QUERY`）及双端通用包组装验证，且均已同步发布至 GitHub Releases 与 npm (`buildseek@0.1.0-rc.1`)；**Windows 11 Desktop 真人实机全流程验收仍单列待完成**。
 - **已知限制**：暂不支持图片/扫描件 OCR；AI 生成的候选与终稿仍须由专业工程资料人员审核签认后方可正式使用。
