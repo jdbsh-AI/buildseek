@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 获取安装包与版本说明（GitHub Releases）
+    url: https://github.com/jdbsh-AI/buildseek/releases
+    about: 下载最新公开版本安装包、查看适配宿主版本与 SHA-256 校验信息。
+  - name: 安全漏洞与隐私事件报告（SECURITY.md）
+    url: https://github.com/jdbsh-AI/buildseek/blob/main/SECURITY.md
+    about: 切勿在公开 Issue 中披露未修复的安全漏洞或上传未脱敏的客户工程原件，请按安全指引私密上报。

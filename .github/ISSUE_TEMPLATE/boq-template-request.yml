@@ -1,0 +1,69 @@
+name: 清单样式 / 地方标准表式适配需求
+description: 提交新的工程量清单版式、行业专业、地方标准模板包或单表字段语义/规范映射适配需求
+title: "[适配需求] "
+labels: ["template-request", "boq"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出新的工程量清单样式、行业专业或地方标准表式适配需求。
+        **脱敏提醒**：请勿直接上传真实在建项目的完整原始清单或含单位/个人签章的扫描件，请提供**脱敏后的结构示意**（保留表头列名、编码规律与 3–5 行虚构示例数据即可）。
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: 适配需求类型
+      options:
+        - 新地区 / 新行业标准模板包需求
+        - 现有模板包的单表字段映射或语义纠错
+        - 工程量清单（BOQ）特殊版式 / WBS 层级识别适配
+        - 规范依据（RAG）补充或条款映射纠错
+    validations:
+      required: true
+
+  - type: input
+    id: region_domain
+    attributes:
+      label: 适用地区与工程专业
+      placeholder: 例如：江苏省 · 房屋建筑工程 / 广东省 · 市政道路工程 / 公路桥梁工程
+    validations:
+      required: true
+
+  - type: textarea
+    id: standard_or_boq
+    attributes:
+      label: 涉及的标准规范 / 表号 / 清单特征说明
+      description: 若为表式需求，请列出标准名称、版次及高频表号；若为清单适配，请描述列结构（如是否含双编码、多数量列、分部分项汇总行特征等）。
+      placeholder: |
+        - 执行标准与版次（如适用）：例如 DBJ/T XX-XXX-202X
+        - 高频表号与表名（如适用）：...
+        - 清单工作表结构特征（如适用）：工作表命名方式、表头行位置、编码列与单位/工程量列结构...
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample_structure
+    attributes:
+      label: 脱敏结构示例（表头 + 虚构示例行）
+      description: 请用 Markdown 表格或文字示例说明真实输入与期望识别的单位/分部/分项或表式填充效果。
+      placeholder: |
+        示例（已脱敏）：
+        | 序号 | 编码 | 项目名称 | 单位 | 工程量 |
+        | --- | --- | --- | --- | --- |
+        | 1 | 010502001001 | 示例现浇混凝土柱（C30） | m3 | 120.5 |
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 业务场景与优先级说明（可选）
+      description: 简述该表式或清单样式在日常资料编制中的使用频率及紧迫程度。
+
+  - type: checkboxes
+    id: sanitization_check
+    attributes:
+      label: 版权与脱敏确认（必填）
+      options:
+        - label: 我已确认提交的示例均已脱敏，不含真实客户工程隐私，且未上传受版权限制的完整标准规范扫描全文。
+          required: true

@@ -1,0 +1,80 @@
+name: 缺陷反馈（Bug Report）
+description: 反馈 BuildSeek 在安装、清单结构化、基线确认、选表出稿、收口补录或预览中的异常问题
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢协助改进 BuildSeek！
+        **重要安全提醒**：请勿上传真实客户未脱敏的工程原件（原始清单、合同、图纸、施工资料）、真实单位/个人姓名电话或 API 密钥。如需提供排查日志，请优先使用「设置 → BS工程资料系统 → 下载诊断包」生成的脱敏诊断摘要。
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题所属环节
+      options:
+        - 安装 / 升级 / 宿主兼容性
+        - 模板包或 RAG 资料包下载与导入
+        - 工程绑定 / 目录扫描 / 清单 WBS 结构化
+        - 工程基线确认 / WBS 归并与编辑
+        - 对话理解 / 原生确认卡（Confirm-on-Doubt）
+        - 选表路由 / 初稿生成 / 抬头写盘
+        - 一页纸收口单补录 / 终稿确认 / 净表导出
+        - 资料处理台 / 文档侧栏预览与编辑
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境与版本信息
+      description: 请填写准确的软件与资料包版本，便于定位兼容性问题。
+      placeholder: |
+        - BuildSeek 版本：例如 0.1.0-rc.1（bs-0.1.0-rc.1）
+        - DeepSeek Harness（DSH）版本与形态：例如 0.3.0-rc.4（Desktop / Web / CLI）
+        - 操作系统与芯片架构：例如 macOS 15 arm64 / Windows 11 x64
+        - 模板包名称与版本：例如 gd-building-2024@0.3.9（或未安装）
+        - RAG 资料包版本：例如 2026.11-r3 / 内置版
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 脱敏复现步骤
+      description: 请按顺序描述最小复现操作；如涉及口述内容或清单结构，请改用虚构的工程名、工点名与示例数值。
+      placeholder: |
+        1. 绑定测试工程目录，放入脱敏示例清单（结构说明：...）
+        2. 在工作台执行 ...
+        3. 在对话中输入（已脱敏）："2026年5月10日，A栋二层..."
+        4. 点击 ... 后出现异常
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: 期望结果 vs 实际结果
+      description: 说明你原本预期的结果，以及界面/生成表格中实际出现的问题（如报错码、漏表、错填单元格位置等）。
+      placeholder: |
+        - 期望结果：...
+        - 实际结果：...
+        - 界面报错提示或错误码（如有）：...
+    validations:
+      required: true
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: 脱敏截图 / 诊断包信息（可选）
+      description: 如粘贴截图或诊断摘要，请再次确认已遮挡真实项目名、参建单位名与本机绝对用户名路径。
+
+  - type: checkboxes
+    id: sanitization_check
+    attributes:
+      label: 脱敏与隐私确认（必填）
+      options:
+        - label: 我已确认本次提交的文字、截图及附件不包含未脱敏的真实客户工程原件、个人隐私信息或密钥/Token。
+          required: true

@@ -1,0 +1,43 @@
+name: 体验优化与功能建议（Feature Feedback）
+description: 提出工作流减法、交互体验优化或新功能建议
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎分享工程资料实际使用中的效率痛点与功能想法！请确保内容不含真实客户敏感数据。
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景与当前痛点
+      description: 描述你在什么工程资料场景下遇到了麻烦，以及目前需要额外耗费哪些人工步骤。
+      placeholder: 例如：同一天有多个栋号同时浇筑混凝土时，希望能够...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的行为或改进方案
+      description: 你理想中的交互方式或输出结果是什么？
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 目前的临时替代做法（可选）
+      description: 当前你是否通过手动改表、分批口述或其他工具绕过该问题？
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: 对日常工作的帮助程度
+      options:
+        - 高频刚需（每天都会遇到）
+        - 中频提升（每周会遇到）
+        - 锦上添花（偶发场景）
+    validations:
+      required: true
