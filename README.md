@@ -17,18 +17,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.1"><img src="https://img.shields.io/badge/Release-bs--0.1.0--rc.1-1f6feb?style=flat-square" alt="Release bs-0.1.0-rc.1" /></a>
-  <a href="https://www.npmjs.com/package/buildseek"><img src="https://img.shields.io/badge/npm-buildseek%400.1.0--rc.1-cb3837?style=flat-square" alt="npm buildseek@0.1.0-rc.1" /></a>
+  <a href="https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.2"><img src="https://img.shields.io/badge/Release-bs--0.1.0--rc.2-1f6feb?style=flat-square" alt="Release bs-0.1.0-rc.2" /></a>
+  <a href="https://www.npmjs.com/package/buildseek"><img src="https://img.shields.io/badge/npm-buildseek%400.1.0--rc.2-cb3837?style=flat-square" alt="npm buildseek@0.1.0-rc.2" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2da44e?style=flat-square" alt="License MIT" /></a>
   <img src="https://img.shields.io/badge/DSH-0.3.0--rc.4%20(%3E%3D0.3.0--rc.1%20%3C0.4.0)-6e7781?style=flat-square" alt="DSH Compatibility" />
 </p>
 
 ---
 
-**BuildSeek**（简称 **BS**）面向工程资料员与项目团队，将本地工程目录管理、工程量清单结构化、规范依据检索、候选资料确定性生成与文档侧栏预览整合到同一工作流中：**AI 负责理解需求、归纳事实与交互引导，确定性规则与状态机负责清单归属、抬头写盘、缺口收口与文件校验，最终的专业核对、签认与归档责任始终归人。**
+**BuildSeek**（简称 **BS**）面向工程资料员与项目团队，将本地工程目录管理、工程量清单结构化、实务卡检索、候选资料确定性生成与文档侧栏预览整合到同一工作流中：**AI 负责理解需求、归纳事实与交互引导，确定性规则与状态机负责清单归属、抬头写盘、缺口收口与文件校验，最终的专业核对、签认与归档责任始终归人。**
 
-> **当前公开发布版本**：**`bs-0.1.0-rc.1`**（包版本 `0.1.0-rc.1`，发布日期 `2026-12-25`）  
-> **官方发布渠道**：[npm (`buildseek`)](https://www.npmjs.com/package/buildseek) · [GitHub Releases (`bs-0.1.0-rc.1`)](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.1) · 腾讯云 COS 官方只读在线资料库（模板包 `gd-building-2024@0.3.8` / 规范 RAG 包 `2026.11-r3`）  
+> **当前候选版本** **`bs-0.1.0-rc.2`**（包版本 `0.1.0-rc.2`，`2026-12-26`）<br>
+> **官方发布渠道**：[npm (`buildseek`)](https://www.npmjs.com/package/buildseek) · [GitHub Releases (`bs-0.1.0-rc.2`)](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.2) · 腾讯云 COS 官方只读在线资料库（模板包 `gd-building-2024@0.3.8` / 原创实务卡 `bs-builtin-practice-cards`）<br>
 > **仓库定位**：本仓库（`jdbsh-AI/buildseek`）为 BuildSeek 的公开说明、正式版本发布（Releases）与社区问题反馈（Issues）仓库；核心插件源码暂不在此公开。欢迎通过 [Issues](https://github.com/jdbsh-AI/buildseek/issues) 提交缺陷反馈、清单/表式适配需求与体验建议。
 
 ![BS 工程资料工作台：提出任务，Agent 整理与处理，人来核对确认和验收成果](assets/readme/bs-01-ai-native-hero.gif)
@@ -49,8 +49,10 @@
 - **一页纸收口单、净表导出与文档侧栏预览**
   - 在 DSH 侧栏「资料处理台」直接预览和编辑本机工程目录内的 `.xlsx`、`.docx` 文件（支持多工作表切换与外部保存联动刷新）。
   - 生成初稿后自动汇总「一页纸收口单」，只报告真实必填缺口（过滤序号列、装饰格等非必填项）并给出表、行、栏定位；支持逐行补录并真实回写至 `.xlsx` 单元格，支持导出剥离占位提示的「净表工作稿」、「核对收口单并确认」进入终稿，以及通过「资料生成日历」回溯历史生成记录。
-- **模板包与规范 RAG 资料包管理（在线与离线）**
-  - 插件内置全国房屋建筑规范摘录基础包，并支持在插件管理页从腾讯云 COS 官方只读目录匿名安装或通过本地 ZIP 离线导入最新地区/专业模板包（当前在线最新版：`gd-building-2024@0.3.8`，覆盖广东省房屋建筑项目施工管理与检验批质量验收表式及配套字段语义与选表目录）及规范 RAG 资料包（当前在线最新版：`2026.11-r3`）。
+- **模板包与实务卡知识库（RAG）**
+  - BuildSeek 内置 **BS 原创工程实务知识卡**（`bs-builtin-practice-cards`）。首批 12 张 A 类高保真房建实务卡按房建工序与资料表式原创编写，离线即可检索，也可通过 COS v2 `/practice-cards/` 独立热更新。
+  - 卡片附参考标准号与官方公开查阅指引，不含国家或行业标准正式原文。生成时将实务指引与规范依据分开处理。允许偏差和最小抽样数仅由模板卡带中已核验的结构化规则确定性回填。
+  - 可从腾讯云 COS 官方只读目录匿名安装地区或专业模板包，也可导入本地 ZIP。`gd-building-2024@0.3.8` 覆盖广东房建施工管理与检验批质量验收表式、字段语义及选表目录。
   - 所有资料包在下载与导入阶段均校验字节大小、SHA-256 摘要、压缩包安全边界与成员完整性，历史工程继续保留原版本引用。
 
 ---
@@ -61,7 +63,7 @@
 
 在「工程资料工作台」新建工程并绑定本机工程文件夹，核对「项目用包」中的模板包与 RAG 资料包，完成首次扫描并确认「工程基线」（工程名称、参建单位、清单与 WBS 结构）。目录新增或修改原件时，可在「项目信息」点击「刷新扫描」执行增量补扫。
 
-![一份工程资料如何形成：工程材料 → 整理事实 → 匹配依据 → 选择模板 → 形成初稿](assets/readme/bs-02-document-workflow.gif)
+![一份工程资料如何形成：工程材料 → 整理事实 → 匹配实务卡 → 选择模板 → 形成初稿](assets/readme/bs-02-document-workflow.gif)
 
 ### 两条出表流程：直接口述 vs 表式工作台
 
@@ -73,7 +75,7 @@
 
 ### 五个模块，一套工作流
 
-一个安装包内置工程工作台（Workbench）、规范检索（RAG）、工程语义与本体校验（OAG）、工程资料确定性生成（EDP）以及侧栏文档预览（Office）五个协作模块，围绕 DSH 原生能力按需启停、统一受人核对。
+一个安装包内置工程工作台（Workbench）、实务卡检索（RAG）、工程语义与本体校验（OAG）、工程资料确定性生成（EDP）以及侧栏文档预览（Office）五个协作模块，围绕 DSH 原生能力按需启停、统一受人核对。
 
 ![五个模块，一套工作流：AI Agent 与 RAG、OAG、EDP、Workbench 及 Office 文档预览协作](assets/readme/bs-03-plugin-collaboration.gif)
 
@@ -94,7 +96,7 @@
 
 - **不支持图片 / 扫描件 OCR**：工程基础资料自动读取支持工作区内的 `.xlsx`、`.docx`、文本型 `.pdf` 文档，暂不支持扫描件或图片 OCR 识别。
 - **候选资料不替代专业审核**：AI 输出与生成的初稿 / 终稿均属于编制辅助成果，用于施工、报审、验收或归档前，必须由具备相应专业能力的工程资料人员逐项核对事实、数据、模板及现行规范有效性，并完成规定签认手续。
-- **地区与专业资料包覆盖范围**：可用表式与规范检索范围取决于已安装并启用的模板包与 RAG 资料包版本；如你所在地区或专业尚未覆盖，欢迎提交 [清单与表式适配需求](https://github.com/jdbsh-AI/buildseek/issues/new?template=boq-template-request.yml)。
+- **地区与专业资料包覆盖范围**：可用表式与实务卡检索范围取决于已安装并启用的模板包与 RAG 资料包版本；如你所在地区或专业尚未覆盖，欢迎提交 [清单与表式适配需求](https://github.com/jdbsh-AI/buildseek/issues/new?template=boq-template-request.yml)。
 
 ---
 
@@ -102,44 +104,44 @@
 
 ### 方式一：通过 npm 安装（推荐，通用包支持 macOS arm64 与 Windows x64）
 
-BuildSeek 仅通过 npm 发布正式对外版本（当前 `latest` 标签已指向 `buildseek@0.1.0-rc.1`）：
+在 npm 上确认 `buildseek@0.1.0-rc.2` 可用后，按以下步骤安装。
 
 1. 打开 DSH「插件」管理页 → 添加/安装插件；
-2. 输入包名 `buildseek` 并安装；
+2. 输入包名 `buildseek`，选择 `0.1.0-rc.2` 并安装；
 3. 安装完成后按宿主提示重启 DSH。
 
 或使用 DSH CLI 安装（以下示例使用默认 Profile `desktop`，如使用其他 Profile 请替换该名称）：
 
 ```bash
-dsh plugin --profile desktop add buildseek@0.1.0-rc.1 --ignore-scripts
+dsh plugin --profile desktop add buildseek@0.1.0-rc.2 --ignore-scripts
 ```
 
 ### 方式二：从 GitHub Releases 下载离线安装包（含 SHA-256 校验）
 
-前往 [GitHub Releases（`bs-0.1.0-rc.1`）](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.1) 下载对应安装包与 [`SHA256SUMS.txt`](https://github.com/jdbsh-AI/buildseek/releases/download/bs-0.1.0-rc.1/SHA256SUMS.txt)：
+前往 [GitHub Releases（`bs-0.1.0-rc.2`）](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.2) 下载对应安装包与 [`SHA256SUMS.txt`](https://github.com/jdbsh-AI/buildseek/releases/download/bs-0.1.0-rc.2/SHA256SUMS.txt)：
 
-| 安装包 | 适用平台 | 大小 | SHA-256 校验摘要 |
-| --- | --- | --- | --- |
-| `buildseek-0.1.0-rc.1.tgz` | 通用包（macOS arm64 + Windows x64） | 13,526,059 B | `a9f8488b9a2449cc94fb71ef9196444bf7d2ec9ba3b0f35e7d789d0613a65244` |
-| `buildseek-0.1.0-rc.1-darwin-arm64.tgz` | macOS Apple 芯片（arm64） | 10,435,396 B | `8adce68514e95e34f1c4337f1ada7c2ae10c8f3b4bc010c964e9b59e9e92d6c0` |
-| `buildseek-0.1.0-rc.1-win32-x64.tgz` | Windows（x64） | 10,978,617 B | `333d24ed19484edf64355147a37c19d6f943c28c885d3b27eb754ad2c1d7f6af` |
+| 安装包 | 适用平台 |
+| --- | --- |
+| `buildseek-0.1.0-rc.2.tgz` | 通用包（macOS arm64 + Windows x64） |
+| `buildseek-0.1.0-rc.2-darwin-arm64.tgz` | macOS Apple 芯片（arm64） |
+| `buildseek-0.1.0-rc.2-win32-x64.tgz` | Windows（x64） |
 
-安装前请核对本地文件的 SHA-256 摘要：
+安装前将本地 SHA-256 摘要与同版本 `SHA256SUMS.txt` 中对应文件名的摘要逐字比对。仅在完全一致时安装。
 
 ```bash
 # macOS / Linux
-shasum -a 256 buildseek-0.1.0-rc.1-darwin-arm64.tgz
+shasum -a 256 buildseek-0.1.0-rc.2-darwin-arm64.tgz
 ```
 
 ```powershell
 # Windows PowerShell
-Get-FileHash -Algorithm SHA256 "buildseek-0.1.0-rc.1-win32-x64.tgz"
+Get-FileHash -Algorithm SHA256 "buildseek-0.1.0-rc.2-win32-x64.tgz"
 ```
 
 校验一致后，在 DSH「插件」页填入本地 `.tgz` 路径安装，或在安装包所在目录执行 CLI 安装：
 
 ```bash
-dsh plugin --profile desktop add "./buildseek-0.1.0-rc.1.tgz" --ignore-scripts
+dsh plugin --profile desktop add "./buildseek-0.1.0-rc.2.tgz" --ignore-scripts
 ```
 
 > 安装过程复用现有 DSH 运行时，不依赖 `postinstall` 脚本，不会修改系统全局 Node 或宿主安装目录。
@@ -147,7 +149,7 @@ dsh plugin --profile desktop add "./buildseek-0.1.0-rc.1.tgz" --ignore-scripts
 ### 首次使用步骤
 
 1. 重启 DSH 后，打开「插件 → BS工程资料系统」；
-2. 在「模板包管理 → 在线模板库」点击刷新并安装最新模板包（当前为 `gd-building-2024@0.3.8`，由腾讯云 COS 官方只读目录匿名提供，无需账号或 Token；也可展开「导入本地模板包（ZIP）」导入离线包）；按需在「RAG 资料包管理」中确认或更新最新规范资料包（当前为 `2026.11-r3`）；
+2. 在「模板包管理 → 在线模板库」点击刷新并安装最新模板包（当前为 `gd-building-2024@0.3.8`，由腾讯云 COS 官方只读目录匿名提供，无需账号或 Token；也可展开「导入本地模板包（ZIP）」导入离线包）；按需在「RAG 资料包管理」中确认或更新原创实务卡；
 3. 点击左侧导航「工程资料」，新建工程并绑定本机工程文件夹；
 4. 核对「项目用包」中的模板包与 RAG 资料包，完成首次扫描并在「工程基线」确认工程名称、参建单位与 WBS 结构；
 5. 在当前工程对话中直接口述施工日期、部位、工序与实际工程量（或在「表式工作台」先选定目标单表），按原生确认卡与「一页纸收口单」完成核对补录，确认生成终稿。

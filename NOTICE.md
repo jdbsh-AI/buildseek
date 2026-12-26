@@ -14,3 +14,9 @@ Platform-specific archives (`darwin-arm64` and `win32-x64`) ship the matching OA
 The suite bundles `pdfjs-dist` (Apache-2.0) for bounded, data-only text PDF parsing; its original LICENSE remains inside the installation archive. `fflate` (MIT) and `saxes` (ISC) retain their respective licenses. Neither dependency replaces the official DSH Office renderer.
 
 The Office preview module retains its Workbench capability and respects the official DSH preview defaults (`shadowOfficialPreviews: false`).
+
+## BS 原创工程实务知识卡 / BS Original Engineering Practice Cards
+
+BS 原创工程实务知识卡（`bs-builtin-practice-cards`）由 BuildSeek 原创并享有著作权。卡片仅提供工程实务指引，不属于正式标准文本，不含受著作权保护的国家或行业标准正文或条文说明。项目实施与工程验收须以现行有效的正式标准出版物及设计文件为准。
+
+Copyright © 2026 BuildSeek. The BS Original Engineering Practice Cards provide practical guidance written by BuildSeek. They are not official standards and contain no copyrighted text or clause commentary from national or industry standards. Project execution and acceptance must follow the current official editions of applicable standards and the project design documents.

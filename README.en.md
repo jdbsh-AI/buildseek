@@ -17,18 +17,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.1"><img src="https://img.shields.io/badge/Release-bs--0.1.0--rc.1-1f6feb?style=flat-square" alt="Release bs-0.1.0-rc.1" /></a>
-  <a href="https://www.npmjs.com/package/buildseek"><img src="https://img.shields.io/badge/npm-buildseek%400.1.0--rc.1-cb3837?style=flat-square" alt="npm buildseek@0.1.0-rc.1" /></a>
+  <a href="https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.2"><img src="https://img.shields.io/badge/Release-bs--0.1.0--rc.2-1f6feb?style=flat-square" alt="Release bs-0.1.0-rc.2" /></a>
+  <a href="https://www.npmjs.com/package/buildseek"><img src="https://img.shields.io/badge/npm-buildseek%400.1.0--rc.2-cb3837?style=flat-square" alt="npm buildseek@0.1.0-rc.2" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2da44e?style=flat-square" alt="License MIT" /></a>
   <img src="https://img.shields.io/badge/DSH-0.3.0--rc.4%20(%3E%3D0.3.0--rc.1%20%3C0.4.0)-6e7781?style=flat-square" alt="DSH Compatibility" />
 </p>
 
 ---
 
-**BuildSeek** (**BS**) brings local project folder management, deterministic Bill of Quantities (BOQ) and WBS structuring, standards reference retrieval, deterministic draft generation, and sidebar Office preview into one unified workflow inside **DeepSeek Harness (DSH)**. **AI handles natural-language understanding, fact gathering, and guided follow-ups, while deterministic rules and state machines own BOQ attribution, header write-back, gap closeout, and output verification—keeping professional review, sign-off, and filing firmly in human hands.**
+**BuildSeek** (**BS**) brings local project folder management, deterministic Bill of Quantities (BOQ) and WBS structuring, practice card retrieval, deterministic draft generation, and sidebar Office preview into one unified workflow inside **DeepSeek Harness (DSH)**. **AI handles natural-language understanding, fact gathering, and guided follow-ups, while deterministic rules and state machines own BOQ attribution, header write-back, gap closeout, and output verification—keeping professional review, sign-off, and filing firmly in human hands.**
 
-> **Current Public Release**: **`bs-0.1.0-rc.1`** (package version `0.1.0-rc.1`, released `2026-12-25`)  
-> **Official Distribution Channels**: [npm (`buildseek`)](https://www.npmjs.com/package/buildseek) · [GitHub Releases (`bs-0.1.0-rc.1`)](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.1) · Official read-only Tencent Cloud COS catalog (Template Pack `gd-building-2024@0.3.8` / National Standards RAG Pack `2026.11-r3`)  
+> **Current release candidate** **`bs-0.1.0-rc.2`** (package `0.1.0-rc.2`, `2026-12-26`)<br>
+> **Official Distribution Channels**: [npm (`buildseek`)](https://www.npmjs.com/package/buildseek) · [GitHub Releases (`bs-0.1.0-rc.2`)](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.2) · Official read-only Tencent Cloud COS catalog (Template Pack `gd-building-2024@0.3.8` / Original Practice Cards `bs-builtin-practice-cards`)<br>
 > **Repository Scope**: This repository (`jdbsh-AI/buildseek`) hosts BuildSeek's public documentation, official release artifacts (Releases), and community issue tracking (Issues). Core plugin source code is not published here. Feel free to report bugs, request BOQ/regional form adaptations, or share feedback in [Issues](https://github.com/jdbsh-AI/buildseek/issues).
 
 ![BuildSeek AI-Native Workspace: submit a task, AI agent organizes and prepares drafts, humans verify and accept outputs](assets/readme/bs-01-ai-native-hero.gif)
@@ -49,8 +49,10 @@
 - **One-Page Closeout Sheet, Clean Export & Document Desk Preview**
   - Previews and edits `.xlsx` and `.docx` files directly inside the DSH sidebar **Document Desk (`资料处理台`)**, supporting multi-sheet switching and live sync with external saves.
   - Automatically summarizes true missing required fields in a **One-Page Closeout Sheet (`一页纸收口单`)** with exact sheet/row/column coordinates (filtering out decorative cells and index columns), writes line-by-line backfills directly back into `.xlsx` cells, exports placeholder-free **clean working drafts (`净表工作稿`)**, promotes verified batches to final outputs (`成果文件·终稿`), and tracks history in the **Document Generation Calendar (`资料生成日历`)**.
-- **Online & Offline Template Packs and Standards RAG Packs**
-  - Ships with a built-in national building standards excerpt base pack and lets you anonymously install the latest regional template packs (currently `gd-building-2024@0.3.8`, covering Guangdong building construction management and inspection-lot forms plus field semantics and routing catalogs) and standards RAG packs (currently `2026.11-r3`) from the official Tencent Cloud COS read-only catalog, or import offline ZIP packs locally.
+- **Template packs and practice card retrieval (RAG)**
+  - BuildSeek includes **BS Original Engineering Practice Cards** (`bs-builtin-practice-cards`). The first 12 high-fidelity Class A cards are written around building construction activities and documentation forms. Search them offline or update them independently through COS v2 `/practice-cards/`.
+  - Cards list reference standard numbers and explain how to consult official public sources. They contain no official text from national or industry standards. Generation keeps practical guidance separate from standards requirements. Only verified structured rules in the template pack determine the values filled in for allowable deviations and minimum sample sizes.
+  - Install regional or discipline-specific template packs anonymously from the official read-only Tencent Cloud COS catalog or import local ZIP files. `gd-building-2024@0.3.8` covers Guangdong building construction management and inspection lot acceptance forms, field semantics, and form selection.
   - Verifies byte size, SHA-256 digest, archive path safety, and member integrity on every download and import while keeping existing projects pinned to their original pack versions.
 
 ---
@@ -61,7 +63,7 @@
 
 Create a project in the **Engineering Workbench (`工程资料工作台`)**, link your local project folder, review the assigned template and RAG packs under **Project Packs (`项目用包`)**, and confirm the scanned **Project Baseline (`工程基线`)**. Whenever source files are added or updated in the folder, trigger an incremental rescan from **Project Information (`项目信息`)**.
 
-![Five-step document workflow: project materials to structured facts, standards matching, template selection, and initial draft](assets/readme/bs-02-document-workflow.gif)
+![Five-step document workflow: project materials to structured facts, practice card matching, template selection, and initial draft](assets/readme/bs-02-document-workflow.gif)
 
 ### Two Generation Paths: Natural Description vs. Template Workbench
 
@@ -73,7 +75,7 @@ Create a project in the **Engineering Workbench (`工程资料工作台`)**, lin
 
 ### Five Modules, One Integrated Workflow
 
-One single package bundles five cooperating modules—**Workbench** (project & file management), **RAG** (standards retrieval), **OAG** (engineering semantics & field validation), **EDP** (deterministic document generation), and **Office** (sidebar preview & editing)—operating natively inside DSH with humans always in the review loop.
+One single package bundles five cooperating modules—**Workbench** (project & file management), **RAG** (practice card retrieval), **OAG** (engineering semantics & field validation), **EDP** (deterministic document generation), and **Office** (sidebar preview & editing)—operating natively inside DSH with humans always in the review loop.
 
 ![Five modules, one workflow: AI Agent working with RAG, OAG, EDP, Workbench, and Office preview](assets/readme/bs-03-plugin-collaboration.gif)
 
@@ -94,7 +96,7 @@ One single package bundles five cooperating modules—**Workbench** (project & f
 
 - **No scanned image / PDF OCR**: Automatic reading supports `.xlsx`, `.docx`, and text-based `.pdf` files inside the linked project workspace. OCR for scanned images or image-only PDFs is not currently supported.
 - **Candidate drafts do not replace professional review**: All AI outputs, drafts, and final exports are drafting aids. Qualified engineering documentation personnel must verify every fact, quantity, template, and current standard before construction, formal submission, acceptance, or archival.
-- **Regional & discipline pack coverage**: Available templates and standards references depend on installed template and RAG packs. If your region or discipline is not yet covered, please open a [BOQ / Regional Template Request](https://github.com/jdbsh-AI/buildseek/issues/new?template=boq-template-request.yml).
+- **Regional & discipline pack coverage**: Available templates and practice cards depend on installed template and RAG packs. If your region or discipline is not yet covered, please open a [BOQ / Regional Template Request](https://github.com/jdbsh-AI/buildseek/issues/new?template=boq-template-request.yml).
 
 ---
 
@@ -102,44 +104,44 @@ One single package bundles five cooperating modules—**Workbench** (project & f
 
 ### Option 1: Install from npm (Recommended — Universal Package for macOS arm64 & Windows x64)
 
-BuildSeek publishes only official external releases to npm (the `latest` dist-tag currently points to `buildseek@0.1.0-rc.1`):
+Once `buildseek@0.1.0-rc.2` is available on npm, follow these steps to install it.
 
 1. Open **Plugins** in DSH → Add / Install Plugin;
-2. Enter the package name `buildseek` and install;
+2. Enter the package name `buildseek`, select `0.1.0-rc.2`, and install;
 3. Restart DSH when prompted.
 
 Or install via the DSH CLI (replace `desktop` if you use another profile):
 
 ```bash
-dsh plugin --profile desktop add buildseek@0.1.0-rc.1 --ignore-scripts
+dsh plugin --profile desktop add buildseek@0.1.0-rc.2 --ignore-scripts
 ```
 
 ### Option 2: Download Offline Archives from GitHub Releases (with SHA-256 Verification)
 
-Download the archive for your platform along with [`SHA256SUMS.txt`](https://github.com/jdbsh-AI/buildseek/releases/download/bs-0.1.0-rc.1/SHA256SUMS.txt) from [GitHub Releases (`bs-0.1.0-rc.1`)](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.1):
+Download the archive for your platform along with [`SHA256SUMS.txt`](https://github.com/jdbsh-AI/buildseek/releases/download/bs-0.1.0-rc.2/SHA256SUMS.txt) from [GitHub Releases (`bs-0.1.0-rc.2`)](https://github.com/jdbsh-AI/buildseek/releases/tag/bs-0.1.0-rc.2):
 
-| Archive | Target Platform | Size | SHA-256 Checksum |
-| --- | --- | --- | --- |
-| `buildseek-0.1.0-rc.1.tgz` | Universal (macOS arm64 + Windows x64) | 13,526,059 B | `a9f8488b9a2449cc94fb71ef9196444bf7d2ec9ba3b0f35e7d789d0613a65244` |
-| `buildseek-0.1.0-rc.1-darwin-arm64.tgz` | macOS Apple Silicon (arm64) | 10,435,396 B | `8adce68514e95e34f1c4337f1ada7c2ae10c8f3b4bc010c964e9b59e9e92d6c0` |
-| `buildseek-0.1.0-rc.1-win32-x64.tgz` | Windows (x64) | 10,978,617 B | `333d24ed19484edf64355147a37c19d6f943c28c885d3b27eb754ad2c1d7f6af` |
+| Archive | Target Platform |
+| --- | --- |
+| `buildseek-0.1.0-rc.2.tgz` | Universal (macOS arm64 + Windows x64) |
+| `buildseek-0.1.0-rc.2-darwin-arm64.tgz` | macOS Apple Silicon (arm64) |
+| `buildseek-0.1.0-rc.2-win32-x64.tgz` | Windows (x64) |
 
-Verify the SHA-256 checksum before installing:
+Before installation, compare the local SHA-256 digest with the entry for the same filename in that release’s `SHA256SUMS.txt`. Install only if they match exactly.
 
 ```bash
 # macOS / Linux
-shasum -a 256 buildseek-0.1.0-rc.1-darwin-arm64.tgz
+shasum -a 256 buildseek-0.1.0-rc.2-darwin-arm64.tgz
 ```
 
 ```powershell
 # Windows PowerShell
-Get-FileHash -Algorithm SHA256 "buildseek-0.1.0-rc.1-win32-x64.tgz"
+Get-FileHash -Algorithm SHA256 "buildseek-0.1.0-rc.2-win32-x64.tgz"
 ```
 
 After verification, install the local `.tgz` path in the DSH **Plugins** page or via CLI:
 
 ```bash
-dsh plugin --profile desktop add "./buildseek-0.1.0-rc.1.tgz" --ignore-scripts
+dsh plugin --profile desktop add "./buildseek-0.1.0-rc.2.tgz" --ignore-scripts
 ```
 
 > Installation reuses the existing DSH runtime, does not rely on `postinstall` scripts, and does not modify your system Node installation or host application directory.
@@ -147,7 +149,7 @@ dsh plugin --profile desktop add "./buildseek-0.1.0-rc.1.tgz" --ignore-scripts
 ### First-Time Setup
 
 1. Restart DSH and open **Plugins → BS工程资料系统**;
-2. Under **Template Pack Management → Online Template Catalog**, refresh and install the latest template pack (currently `gd-building-2024@0.3.8`, served anonymously read-only via Tencent Cloud COS with no account or token required; offline ZIP import is also supported). Confirm or update the latest standards RAG pack (currently `2026.11-r3`) under **RAG Pack Management** as needed;
+2. Under **Template Pack Management → Online Template Catalog**, refresh and install the latest template pack (currently `gd-building-2024@0.3.8`, served anonymously read-only via Tencent Cloud COS with no account or token required; offline ZIP import is also supported). Confirm or update the original practice cards under **RAG Pack Management** as needed;
 3. Open **工程资料** in the left navigation bar, create a project, and link your local project folder;
 4. Verify the template and RAG packs under **Project Packs (`项目用包`)**, run the initial scan, and confirm the project name, participating entities, and WBS tree under **Project Baseline (`工程基线`)**;
 5. Describe field dates, locations, trades, and quantities directly in engineering chat (or pre-select a single form in the **Template Workbench**), complete verification and backfills via the native confirmation card and **One-Page Closeout Sheet**, and confirm final outputs.
