@@ -1,13 +1,13 @@
 # BuildSeek 工程资料系统 notices
 
-This distribution consolidates the BuildSeek engineering documentation modules into one DeepSeek Harness (`>=0.3.0-rc.1 <0.4.0`) installation bundle.
+This distribution consolidates the BuildSeek engineering documentation modules into one DeepSeek Harness (`>=0.4.0-rc.1 <0.5.0-0`) installation bundle.
 
 * EDP, Engineering Kernel, GenChain and Workbench: Copyright (c) 2026 BuildSeek contributors.
 * RAG: Copyright (c) 2026 BuildSeek.
 * OAG: Copyright (c) 2026 jbwu091-jdbsh and contributors.
 * Office sidebar preview: Copyright (c) 2026 jbwu091-jdbsh.
 
-The module licenses and third-party notices remain under `node_modules/` in the installation archive. The suite does not replace or shadow the DeepSeek Harness SDK, does not bundle a second DSH runtime, and does not ship legacy DSH 0.2 UI compatibility overlays. DSH, its SDK, Cordis and React 19 remain host-provided shared instances (`uiCompatibility: native-dsh-0.3`).
+The module licenses and third-party notices remain under `node_modules/` in the installation archive. The suite does not replace or shadow the DeepSeek Harness SDK, does not bundle a second DSH runtime, and does not ship legacy DSH 0.2 UI compatibility overlays. DSH, its SDK, Cordis and React 19 remain host-provided shared instances (`uiCompatibility: native-dsh-0.4`).
 
 Platform-specific archives (`darwin-arm64` and `win32-x64`) ship the matching OAG native module (`.node`) for their target platform; the `universal` archive carries both `darwin-arm64` and `win32-x64` native modules and selects the matching binary at runtime. Installation does not depend on `postinstall`; the official host CLI can install the archive with `--ignore-scripts`.
 
