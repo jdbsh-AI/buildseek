@@ -4,6 +4,26 @@
 
 BS (BuildSeek) is an engineering documentation plugin for DeepSeek Harness (DSH). Document controllers and project teams use the workbench to manage files and the engineering chat to organize information, check supporting references, and prepare drafts using the project's selected templates.
 
+**BuildSeek v0.1.0-rc.5** supports DeepSeek Harness (DSH) `>=0.4.0-rc.1 <0.5.0-0`. We verified compatibility and ran end-to-end tests on the main branch with DSH `0.4.0-rc.2` on physical Apple silicon Macs and Windows 11 x64 PCs. **If you use DSH 0.3.x, stay on BuildSeek `0.1.0-rc.3`.**
+
+All three `v0.1.0-rc.5` offline packages passed automated regression tests, SHA-256 checks and offline native module checks. We have not repeated manual installation acceptance testing on a physical Windows 11 PC with these specific archives.
+
+## Getting started
+
+On your first visit, a seven-step tour uses straight arrows to point out the workbench controls. Open or create a project to continue the tour. Choose `重看新手引导` to replay it. Once you finish the tour, updates highlight only new features.
+
+Open `插件 → BS工程资料系统 → 模板包管理` to refresh the online catalog or import an offline ZIP under `已安装`. The public Tencent Cloud COS catalog offers two official packs with **2,059 standard construction forms** in total.
+
+- Guangdong building construction (`gd-building-2024@0.3.9`), 840 forms.
+- Guangdong municipal infrastructure (`gd-municipal-2019@0.1.0`), 1,219 forms.
+
+Select a pack under `项目用包`. To look up standards, download a RAG knowledge pack from the public catalog and enable it for your project. Check the source text and its applicability before relying on a result.
+
+## Reviewing facts and form headers
+
+- Native confirmation cards use a fact key for each sentence to avoid repeated prompts for the same facts. BuildSeek checks for missing required inputs before processing confirmations. For example, a daily log can retain both the count and length in “installed five 6-metre galvanized steel pipes.”
+- If your wording identifies exactly one unit project, BuildSeek links it to the matching work breakdown structure (WBS) node. When only the unit project is known, BuildSeek prefills header fields only if the standard form has a single classification. The checklist marks the source as `表式标准归属预填（待复核）` so you can verify it against project records.
+
 ![BS Engineering Workbench showing requests, AI assistance, and human review](assets/readme/bs-01-ai-native-hero.gif)
 
 ## What you can do
@@ -28,12 +48,9 @@ The workbench manages projects and files. RAG retrieves references, template sem
 
 The animations illustrate the product and workflow. Available forms, formats, and features depend on the installed version and content packs.
 
-## Supported systems
+## Downloads and project information
 
-- **macOS** on Apple silicon (arm64).
-- **Windows** on x64, with Windows 11 as the primary test environment.
-
-BS runs as a DSH plugin. See [GitHub Releases](https://github.com/jdbsh-AI/buildseek/releases) for supported DSH Web, CLI, and Desktop versions, release notes, and downloads.
+[GitHub Releases](https://github.com/jdbsh-AI/buildseek/releases) · [Changelog](CHANGELOG.md) · [Contributing](https://github.com/jdbsh-AI/buildseek/blob/main/CONTRIBUTING.md) · [Report a security issue](https://github.com/jdbsh-AI/buildseek/blob/main/SECURITY.md)
 
 ## Disclaimer
 

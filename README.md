@@ -4,6 +4,26 @@
 
 BS（BuildSeek）是运行在 DeepSeek Harness（DSH）中的工程资料插件。资料员和项目团队可以在工程工作台管理文件，在工程资料对话中整理资料、核对依据，并按项目选定的模板编制候选资料。
 
+**BuildSeek v0.1.0-rc.5** 支持 DeepSeek Harness（DSH）`>=0.4.0-rc.1 <0.5.0-0`。本轮主干基线已在 macOS Apple Silicon 和 Windows 11 x64 真机上使用 DSH `0.4.0-rc.2` 完成适配与端到端验证。**DSH 0.3.x 用户请继续使用 BuildSeek `0.1.0-rc.3`。**
+
+本次 `v0.1.0-rc.5` 的三份离线安装包已通过自动化回归、SHA-256 校验和原生模块离线校验。尚未针对本次归档包单独重跑 Windows 11 真机人工安装验收。
+
+## 第一次使用
+
+首次进入工作台时，7 步新手引导用直线箭头逐一指向操作入口。打开或新建工程后，引导会继续。随时可点「重看新手引导」。完成引导后，升级时只提示新增功能。
+
+在「插件 → BS工程资料系统 → 模板包管理」刷新在线模板库，或在「已安装」中导入离线 ZIP。腾讯云 COS 公网目录提供两套官方专业模板包，共 **2,059 张标准工程表式**。
+
+- 广东省房屋建筑工程 `gd-building-2024@0.3.9`，840 张。
+- 广东省市政基础设施工程 `gd-municipal-2019@0.1.0`，1,219 张。
+
+在「项目用包」中选用模板包。需要查规范时，可从公网安装规范 RAG 知识库资料包并为工程启用，检索后请核对原文与适用范围。
+
+## 确认与出表
+
+- 原生确认卡按单句事实键识别重复请求，避免同一事实反复弹卡。系统先检查必填参数，再处理确认。口述「安装 5 根 6 米镀锌钢管」时，施工日志可同时保留根数和长度。
+- 原话唯一指向一个单位工程时，系统自动关联工程分解结构（WBS）中的对应节点。仅确定到单位工程层级时，只有标准表式归属唯一才会预填相应表头。收口单会标明「表式标准归属预填（待复核）」，请对照工程资料核实。
+
 ![BS工程资料工作台：提出任务，Agent 整理与处理，人来核对确认和验收成果](assets/readme/bs-01-ai-native-hero.gif)
 
 ## 可以做什么
@@ -32,16 +52,9 @@ BS（BuildSeek）是运行在 DeepSeek Harness（DSH）中的工程资料插件�
 
 动图为产品与流程示意。具体可用表式、格式及功能范围以所安装的版本和资料包为准。
 
-## 支持的系统
+## 下载与项目说明
 
-- **macOS**　Apple 芯片（arm64）。
-- **Windows**　x64，以 Windows 11 为主要验证环境。
-
-BS 作为 DSH 插件使用。各安装包适配的 DSH Web、CLI 和 Desktop 版本，以及版本变更和下载入口，见 [GitHub Releases](https://github.com/jdbsh-AI/buildseek/releases)。
-
-## 模板包语义维护
-
-模板包的语义、字段映射和专业规则可以独立提 Issue 或 PR。修改范围、校验命令和版本管理见[模板包语义修改提交说明](docs/content-packs/CONTRIBUTING_SEMANTICS.md)。
+[GitHub Releases](https://github.com/jdbsh-AI/buildseek/releases) · [更新记录](CHANGELOG.md) · [贡献指南](https://github.com/jdbsh-AI/buildseek/blob/main/CONTRIBUTING.md) · [安全问题报告](https://github.com/jdbsh-AI/buildseek/blob/main/SECURITY.md)
 
 ## 免责声明
 
